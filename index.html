@@ -444,7 +444,7 @@ const MODULES = [
     ]},
   { id:"a71", form:"A71", name:"Protección por Accidente", on:true, group:"Suplementales", scope:"all",
     fields:[
-      {k:"amt", l:"Unidades", t:"select", opts:["500","400","300","200","100"], v:"500"},
+      {k:"amt", l:"Unidades", t:"select", opts:["800","700","600","500","400","300","200","100"], v:"500"},
       {k:"rec", l:"Rider de Recuperación por Accidente", t:"check", v:false}
     ]},
   { id:"h34", form:"H34", name:"Indemnización Hospitalaria", on:false, group:"Suplementales", scope:"all",
@@ -590,7 +590,7 @@ function coverCards(){
       `<strong>${money(d)} por día</strong> de hospitalización por accidente`,
       `<strong>${money(d)} adicionales</strong> por día en cuidados intensivos`,
       `Hasta <strong>${money(d/2)}</strong> por atención de emergencia`,
-      `Hasta <strong>${money(d*500)}</strong> por muerte accidental`]});
+      `Hasta <strong>${money(d*300)}</strong> por muerte accidental`]});
   }
   if(M.h34.on){
     const d=+M.h34.amt;
@@ -674,7 +674,7 @@ function pageA71(n,tot){
   <table><thead><tr><th style="width:42%">Tipo de accidente</th><th class="n">Muerte accidental</th><th class="n">Pérdida de un miembro</th></tr></thead><tbody>
     <tr><td>Accidente común</td><td class="n">${money(u*10000)}</td><td class="n">${money(u*5000)}</td></tr>
     <tr><td>En automóvil particular <span class="mult">(×2)</span></td><td class="n">${money(u*20000)}</td><td class="n">${money(u*10000)}</td></tr>
-    <tr><td>En transporte público pagado <span class="mult">(×5)</span><div class="sub">Autobús, avión, taxi o tren, como pasajero que pagó boleto</div></td><td class="n">${money(u*50000)}</td><td class="n">${money(u*25000)}</td></tr>
+    <tr><td>En transporte público pagado <span class="mult">(×3)</span><div class="sub">Autobús, avión, taxi o tren, como pasajero que pagó boleto</div></td><td class="n">${money(u*30000)}</td><td class="n">${money(u*15000)}</td></tr>
   </tbody></table>
   <p class="tnote">Si un mismo accidente causa varias pérdidas, la compañía paga solamente la más alta. La pérdida debe ocurrir dentro de los 90 días del accidente. Los hijos cubiertos reciben una quinta parte de estos montos.</p>
   <div class="note"><p><strong>Lo más importante que usted debe saber:</strong> este plan cubre <strong>únicamente accidentes</strong>. No paga nada por enfermedad, gripe, diabetes, cáncer, presión alta ni ninguna otra condición médica. <strong>No es un suplemento de Medicare</strong> ni sustituye su seguro de salud: paga <strong>además</strong> de Medicare y de cualquier otra cobertura que usted tenga.</p></div>
